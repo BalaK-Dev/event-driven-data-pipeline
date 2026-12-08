@@ -1,0 +1,28 @@
+# Example deployment: build and publish the image, then replace the image reference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-driven-data-pipeline
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-driven-data-pipeline
+  template:
+    metadata:
+      labels:
+        app: event-driven-data-pipeline
+    spec:
+      containers:
+        - name: app
+          image: event-driven-data-pipeline:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KAFKA_BOOTSTRAP
+              value: kafka:9092
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
